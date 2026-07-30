@@ -1,10 +1,16 @@
 //--- Libraries
-#include <cstdlib>
+#include <fstream>
 #include <iostream>
+#include <string>
 
 //--- Main
-int main() {
-  std::cout << "Hello, world!" << std::endl;
+int main(int argc, char **argv) {
+  std::fstream File(argv[1]);
 
-  return EXIT_SUCCESS;
+  std::string line;
+  while (getline(File, line)) {
+    std::cout << line << std::endl;
+  }
+
+  return 0;
 }
